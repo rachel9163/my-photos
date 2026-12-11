@@ -19,5 +19,6 @@ window.PHOTOS = [
   { src: "images/sample-03.svg", title: "示例：午后的影子", place: "北京 · 胡同", year: "2025", series: "日常" },
   { src: "images/sample-04.svg", title: "示例：山脊线", place: "云南 · 大理", year: "2025", series: "风光" },
   { src: "images/sample-05.svg", title: "示例：海边的风", place: "福建 · 平潭", year: "2025", series: "风光" },
-  { src: "images/sample-06.svg", title: "示例：她的侧脸", place: "北京 · 798", year: "2024", series: "人像" }
+  { src: "images/sample-06.svg", title: "示例：她的侧脸", place: "北京 · 798", year: "2024", series: "人像" },
+  { src: "images/20261211-img-3579.jpg", title: "夜里的桥", place: "北京 · 望京", year: "2026", series: "日常" },
 ];
