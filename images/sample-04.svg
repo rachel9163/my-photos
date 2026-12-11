@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" width="1200" height="1600">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0d3c0"/>
+      <stop offset="1" stop-color="#b09a7d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1600" fill="url(#g)"/>
+  <text x="600" y="800" text-anchor="middle" font-family="PingFang SC, Helvetica, Arial, sans-serif" font-size="54" fill="#ffffff" fill-opacity="0.92">示例照片 04</text>
+  <text x="600" y="881" text-anchor="middle" font-family="PingFang SC, Helvetica, Arial, sans-serif" font-size="28" fill="#ffffff" fill-opacity="0.62">替换成你自己的照片</text>
+</svg>

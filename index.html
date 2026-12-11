@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>你的名字 · 摄影</title>
+<meta name="description" content="个人摄影作品集：日常、街拍、风光、人像。" />
+<meta property="og:title" content="你的名字 · 摄影" />
+<meta property="og:type" content="website" />
+<meta property="og:description" content="个人摄影作品集" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2314140f'/><circle cx='50' cy='50' r='23' fill='none' stroke='%23fbfaf7' stroke-width='6'/></svg>" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">你的名字</a>
+    <p class="sub">摄影 · 北京</p>
+  </div>
+</header>
+
+<nav class="filters wrap" id="filters" aria-label="按系列筛选"></nav>
+
+<main class="wrap">
+  <section class="gallery" id="gallery" aria-label="作品"></section>
+  <p class="empty" id="empty" hidden>
+    还没有作品。把照片放进 <code>images/</code> 文件夹，再在 <code>photos.js</code> 里加一行即可。
+  </p>
+</main>
+
+<footer class="foot wrap">
+  <span>© <span id="year">2026</span> 你的名字 · 未经许可请勿转载</span>
+  <a href="mailto:you@example.com">you@example.com</a>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-btn lb-close" id="lbClose" aria-label="关闭">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="下一张">›</button>
+  <figure>
+    <img id="lbImg" alt="" />
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+</div>
+
+<script src="photos.js"></script>
+<script>
+(function () {
+  var gallery = document.getElementById("gallery");
+  var filters = document.getElementById("filters");
+  var empty = document.getElementById("empty");
+  var all = Array.isArray(window.PHOTOS) ? window.PHOTOS.slice() : [];
+  var view = all.slice();
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // 按 series 自动生成筛选按钮；只有一个系列时不显示
+  var series = [];
+  all.forEach(function (p) { if (p.series && series.indexOf(p.series) < 0) series.push(p.series); });
+  if (series.length > 1) {
+    ["全部"].concat(series).forEach(function (name) {
+      var b = document.createElement("button");
+      b.textContent = name;
+      b.className = "chip" + (name === "全部" ? " is-active" : "");
+      b.addEventListener("click", function () {
+        view = name === "全部" ? all.slice() : all.filter(function (p) { return p.series === name; });
+        Array.prototype.forEach.call(filters.children, function (c) {
+          c.classList.toggle("is-active", c.textContent === name);
+        });
+        render();
+      });
+      filters.appendChild(b);
+    });
+  } else {
+    filters.hidden = true;
+  }
+
+  function render() {
+    gallery.innerHTML = "";
+    empty.hidden = view.length > 0;
+    view.forEach(function (p, i) {
+      var fig = document.createElement("figure");
+      fig.className = "shot";
+      var meta = [p.place, p.year].filter(Boolean).join(" · ");
+      fig.innerHTML =
+        '<div class="frame"><img src="' + p.src + '" alt="' + (p.title || "") + '" loading="lazy" decoding="async"></div>' +
+        '<figcaption><span class="t">' + (p.title || "") + '</span><span class="m">' + meta + '</span></figcaption>';
+      fig.addEventListener("click", function () { open(i); });
+      gallery.appendChild(fig);
+    });
+  }
+
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbCap = document.getElementById("lbCap");
+  var index = 0;
+
+  function open(i) {
+    index = i;
+    paint();
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  function paint() {
+    var p = view[index];
+    if (!p) return;
+    lbImg.src = p.src;
+    lbImg.alt = p.title || "";
+    lbCap.textContent = [p.title, p.place, p.year].filter(Boolean).join(" · ");
+  }
+  function close() {
+    lb.hidden = true;
+    document.body.style.overflow = "";
+  }
+  function step(d) {
+    if (!view.length) return;
+    index = (index + d + view.length) % view.length;
+    paint();
+  }
+
+  document.getElementById("lbClose").addEventListener("click", close);
+  document.getElementById("lbPrev").addEventListener("click", function (e) { e.stopPropagation(); step(-1); });
+  document.getElementById("lbNext").addEventListener("click", function (e) { e.stopPropagation(); step(1); });
+  lb.addEventListener("click", function (e) {
+    if (e.target === lb || e.target.tagName === "FIGURE") close();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (lb.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
