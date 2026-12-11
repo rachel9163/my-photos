@@ -11,10 +11,20 @@
 | `photos.js` | 作品清单 | 每加一张照片改这里 |
 | `images/` | 放照片 | 放你自己的 JPG |
 
-## 三步上线
+## 已上线
 
-1. 把 `images/` 里的示例图删掉，换成你的照片，改 `photos.js` 里的清单
-2. 用 GitHub Desktop 把这个文件夹发布成一个 GitHub 仓库
-3. Cloudflare Pages 里 Import 这个仓库：分支 `main`，构建命令留空，输出目录填 `/`
+GitHub 仓库 `rachel9163/my-photos` + Cloudflare Pages 自动部署，线上地址：
+https://my-photos-co5.pages.dev
 
-详细步骤见聊天里发的操作手册。
+## 加照片（一键）
+
+交给 AI 时说一句「把这几张照片发布到我的摄影站，分类：街拍」即可，或自己跑：
+
+```bash
+bash "$HOME/Library/Application Support/Doubao/Default/.doubao/agent_mode/workspace/.user_skills/photo-publish/scripts/publish-photos.sh" \
+  照片1.jpg 照片2.HEIC --series 街拍 --place "北京 · 望京"
+```
+
+脚本会自动：压缩到长边 2000px、去掉 GPS 等元数据、重命名、写入 `photos.js`、提交推送，Cloudflare 约 30 秒后自动更新。
+
+手动方式：把照片放进 `images/`，在 `photos.js` 加一行，然后 commit + push。
